@@ -41,10 +41,10 @@ p {
     color: #475569;
 }
 
-main>p {
+.narrative-copy {
     max-width: 750px;
     font-size: 18px;
-    margin-bottom: 35px;
+    margin: 8px 0 0;
 }
 
 section {
@@ -56,10 +56,102 @@ section {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
 }
 
+.heat-frequency-section {
+    margin: 14px 0;
+    padding: 16px clamp(16px, 4vw, 35px);
+}
+
+.warming-section {
+    margin-top: 12px;
+    padding: 16px clamp(16px, 4vw, 35px);
+}
+
+.warming-section h2 {
+    margin-bottom: 4px;
+}
+
+.warming-section .warming-guidance {
+    max-width: 750px;
+    margin: 0 0 10px;
+}
+
+#heat-frequency-heading {
+    margin-bottom: 8px;
+}
+
+.heat-frequency {
+    --calendar-hot: #bd492b;
+    --calendar-neutral: #c7cbd0;
+    margin: 0;
+}
+
+.heat-frequency-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(12px, 4vw, 36px);
+}
+
+.heat-frequency-panel {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    gap: 4px;
+}
+
+.heat-frequency-panel p {
+    margin: 0;
+    line-height: 1.3;
+}
+
+.heat-frequency-panel .heat-frequency-climate {
+    font-size: 14px;
+    font-weight: bold;
+    color: #234e70;
+}
+
+.heat-frequency-calendars {
+    display: block;
+    width: 100%;
+    max-width: 276px;
+    height: auto;
+}
+
+.heat-frequency-calendars .calendar-hot {
+    stop-color: var(--calendar-hot);
+}
+
+.heat-frequency-calendars .calendar-neutral {
+    stop-color: var(--calendar-neutral);
+}
+
+.heat-frequency-panel .heat-frequency-stat {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 2px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.heat-frequency-interval {
+    color: var(--calendar-hot);
+    font-size: clamp(18px, 3vw, 28px);
+    line-height: 1.15;
+}
+
+.heat-frequency figcaption {
+    margin-top: 6px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.heat-frequency figcaption a {
+    color: #234e70;
+}
+
 #visualization {
     width: 100%;
     overflow-x: auto;
-    padding-top: 15px;
 }
 
 #visualization svg {
@@ -344,22 +436,12 @@ section {
 
 /* Final website improvements */
 
-main>h2 {
-    margin-bottom: 15px;
-}
-
 section>p {
     margin-bottom: 18px;
 }
 
 section>p:last-child {
     margin-bottom: 0;
-}
-
-/* Visualization spacing */
-
-#visualization {
-    margin-top: 10px;
 }
 
 /* Key takeaway */

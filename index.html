@@ -14,28 +14,46 @@
 <body>
     <main>
         <h1>Same Planet, Different Futures</h1>
-        <h2>Where Does Our Choice Matter Most?</h2>
-
-        <p>
-            How different could our planet look by 2100? Different emissions
-            scenarios may lead to similar temperatures at first, but the
-            differences become much clearer over time. Explore the interactive
-            map and line chart to see how global temperatures could change
-            under different emissions scenarios and which regions may
-            experience the most warming.
+        <p class="narrative-copy">
+            A few degrees of warming may not sound like much, but they can substantially change the climate we experience.
         </p>
 
-        <section>
-            <h2>Explore Future Warming</h2>
-            <p>
-                Use the sliders to explore different emissions scenarios and
-                years, or press play to watch temperatures change over time.
-                Hover over the map to see the temperature change at a specific
-                location, or click anywhere on the map to compare how that
-                location changes under different scenarios. You can also
-                click the line chart to jump to a specific year.
-            </p>
+        <section class="heat-frequency-section">
+            <h2 id="heat-frequency-heading">With 2°C of global warming, historically rare heat extremes could occur much more frequently.</h2>
+            <figure class="heat-frequency" aria-labelledby="heat-frequency-heading">
+                <div class="heat-frequency-comparison">
+                    <div class="heat-frequency-panel">
+                        <p class="heat-frequency-climate">Preindustrial climate</p>
+                        <svg class="heat-frequency-calendars" viewBox="0 0 276 24" aria-hidden="true"></svg>
+                        <p class="heat-frequency-stat">
+                            <strong class="heat-frequency-interval">Once every 10 years</strong>
+                            <span><span class="heat-frequency-count">1</span> expected event per decade</span>
+                        </p>
+                    </div>
+                    <div class="heat-frequency-panel">
+                        <p class="heat-frequency-climate">+2°C global warming</p>
+                        <svg class="heat-frequency-calendars" viewBox="0 0 276 24" aria-hidden="true"></svg>
+                        <p class="heat-frequency-stat">
+                            <strong class="heat-frequency-interval">Nearly every 2 years</strong>
+                            <span><span class="heat-frequency-count">5.6</span> expected events per decade</span>
+                        </p>
+                    </div>
+                </div>
+                <figcaption>
+                    The calendars show the average recurrence of a daily heat extreme over land
+                    that occurred once per decade in 1850–1900.
+                    <a href="https://www.ipcc.ch/report/ar6/wg1/figures/summary-for-policymakers/figure-spm-6/">IPCC AR6 WGI, Figure SPM.6</a>
+                </figcaption>
+            </figure>
+        </section>
 
+        <section class="warming-section">
+            <h2>How different could our futures be?</h2>
+            <p class="warming-guidance">
+                The amount of future warming depends largely on the emissions pathway we follow.
+                Explore the interactive map and line chart to see how temperatures could change under different emissions scenarios.
+                Play through the years to watch these futures diverge, and select a location on the map to discover which regions may experience the most warming.
+            </p>
             <div id="visualization"></div>
         </section>
 

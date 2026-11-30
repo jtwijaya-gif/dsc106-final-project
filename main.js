@@ -17,6 +17,32 @@ const color = d3.scaleDiverging([-3, 0, 10], (t) => d3.interpolateRdBu(1 - t)).c
 
 const fmt = (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}°C`;
 
+d3.selectAll(".heat-frequency-panel").each(function (_, panelIndex) {
+  const panel = d3.select(this);
+  const count = Number(panel.select(".heat-frequency-count").text());
+  const calendars = panel.select(".heat-frequency-calendars");
+  const partialFillId = `heat-frequency-partial-${panelIndex}`;
+  const fraction = Math.round((count % 1) * 100);
+
+  if (fraction > 0) {
+    const gradient = calendars.append("defs").append("linearGradient")
+      .attr("id", partialFillId);
+    gradient.append("stop").attr("offset", `${fraction}%`).attr("class", "calendar-hot");
+    gradient.append("stop").attr("offset", `${fraction}%`).attr("class", "calendar-neutral");
+  }
+
+  calendars.selectAll("path")
+    .data(d3.range(10))
+    .join("path")
+    .attr("d", "M2 9H22V20A2 2 0 0 1 20 22H4A2 2 0 0 1 2 20Z M2 5A2 2 0 0 1 4 3H6V1H8V3H16V1H18V3H20A2 2 0 0 1 22 5V7H2Z")
+    .attr("transform", (index) => `translate(${index * 28},0)`)
+    .attr("fill", (index) => {
+      if (index + 1 <= count) return "var(--calendar-hot)";
+      if (index < count) return `url(#${partialFillId})`;
+      return "var(--calendar-neutral)";
+    });
+});
+
 const root = d3.select("#visualization").html("").classed("warming-viz", true);
 root.append("p").attr("class", "wv-loading").text("Loading climate data…");
 
@@ -54,7 +80,7 @@ function build(meta, bytes, landTopo) {
 
   const state = {
     s: scenarios.length - 1,
-    year: 2100,
+    year: s0,
     hover: null,
     selected: null
   };
